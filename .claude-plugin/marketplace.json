@@ -1,0 +1,12 @@
+{
+  "name": "monaliza",
+  "owner": { "name": "Monaliza", "url": "https://www.monaliza.fr" },
+  "metadata": { "description": "Plugins Monaliza pour Claude." },
+  "plugins": [
+    {
+      "name": "monaliza",
+      "source": "./plugins/monaliza",
+      "description": "Préparer et reprendre des demandes d'adhésion au PER Monaliza en discutant avec Claude."
+    }
+  ]
+}

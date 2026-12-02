@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "monaliza": {
+      "type": "http",
+      "url": "https://api.monaliza.fr/mcp"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Plugin Monaliza pour Claude
+
+Ce plugin connecte Claude à Monaliza pour préparer et reprendre des demandes d'adhésion au PER en discutant. Claude crée le brouillon, complète le formulaire et les versements programmés, puis vous donne le lien du dossier : vous déposez les pièces et signez dans l'app Monaliza. Claude ne peut ni charger de pièces ni envoyer un dossier en signature.
+
+## Installer
+
+**Claude (web et Desktop)** : Personnaliser › Plugins › Ajouter › Ajouter une marketplace, collez `monaliza-epargne/claude-plugin`, ajoutez le plugin **Monaliza**, puis dans son onglet Connecteurs cliquez sur **Connecter** et autorisez l'accès sur Monaliza.
+
+**Claude Code** :
+
+```
+/plugin marketplace add monaliza-epargne/claude-plugin
+/plugin install monaliza@monaliza
+```
+
+puis `/mcp` › monaliza › s'authentifier.
+
+## Contenu
+
+- un connecteur MCP vers `https://api.monaliza.fr/mcp` (connexion OAuth, aucun secret dans ce dépôt) ;
+- une compétence « Préparer une demande d'adhésion ».
+
+L'accès se révoque à tout moment dans Monaliza, Profil › Applications connectées.
