@@ -1,6 +1,6 @@
 # Plugin Monaliza pour Claude
 
-Ce plugin connecte Claude à Monaliza pour préparer et reprendre des demandes d'adhésion au PER en discutant. Claude crée le brouillon, complète le formulaire et les versements programmés, puis vous donne le lien du dossier : vous déposez les pièces et signez dans l'app Monaliza. Claude ne peut ni charger de pièces ni envoyer un dossier en signature.
+Ce plugin connecte Claude à Monaliza pour préparer et reprendre des demandes d'adhésion au PER en discutant. Claude crée le brouillon, complète le formulaire et les versements programmés, puis vous donne le lien du dossier : vous déposez les pièces et signez dans l'app Monaliza. Quand vous le lui demandez, Claude peut aussi valider le formulaire : cela lance le contrôle PPE / sanctions et ouvre le dossier chez l'assureur. Il ne peut ni charger de pièces ni envoyer un dossier en signature.
 
 ## Installer
 
