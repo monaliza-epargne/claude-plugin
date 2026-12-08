@@ -15,6 +15,17 @@ Ce plugin connecte Claude à Monaliza pour préparer et reprendre des demandes d
 
 puis `/mcp` › monaliza › s'authentifier.
 
+## Recette (équipe Monaliza)
+
+Les branches `develop` et `release` du dépôt portent le même plugin, branché sur les environnements de développement et de recette (comptes et données de test). Dans Claude Code :
+
+```
+/plugin marketplace add monaliza-epargne/claude-plugin#develop
+/plugin install monaliza-dev@monaliza-dev
+```
+
+ou `#release` puis `monaliza-uat@monaliza-uat`. Claude (web) lit seulement la branche principale.
+
 ## Contenu
 
 - un connecteur MCP vers `https://api.monaliza.fr/mcp` (connexion OAuth, aucun secret dans ce dépôt) ;
