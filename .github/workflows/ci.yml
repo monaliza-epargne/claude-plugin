@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, release, develop]
+  push:
+    branches: [main, release, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned: a newer validator may add checks; raise it on purpose.
+  CLAUDE_CODE_VERSION: 2.1.306
+
+jobs:
+  checks:
+    name: Plugin checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install --global --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+
+      - name: Validate the plugin (strict)
+        run: claude plugin validate --strict plugins/monaliza
+
+      - name: Validate the marketplace (strict)
+        run: claude plugin validate --strict .
+
+      # A pull request is checked against the branch it targets.
+      - name: Branch configuration
+        run: python3 .github/scripts/plugin_env.py check-env "${{ github.base_ref || github.ref_name }}"
+
+      - name: Version raised for production
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: python3 .github/scripts/plugin_env.py check-version "origin/main"
+
+  release:
+    name: Tag the published version
+    needs: checks
+    if: github.event_name == 'push' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The directory follows main and installed copies update on the version:
+      # the tag only records which commit shipped each version.
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python3 .github/scripts/plugin_env.py version)"
+          tag="monaliza--v${version}"
+          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+            echo "${tag} already exists: nothing to release."
+            exit 0
+          fi
+          git tag "${tag}" "${GITHUB_SHA}"
+          git push origin "${tag}"
+          gh release create "${tag}" --title "Monaliza ${version}" --generate-notes --verify-tag
