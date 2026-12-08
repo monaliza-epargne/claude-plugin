@@ -1,12 +1,17 @@
 {
-  "name": "monaliza",
-  "owner": { "name": "Monaliza", "url": "https://www.monaliza.fr" },
-  "metadata": { "description": "Plugins Monaliza pour Claude." },
+  "name": "monaliza-dev",
+  "owner": {
+    "name": "Monaliza",
+    "url": "https://www.monaliza.fr"
+  },
+  "metadata": {
+    "description": "Plugin Monaliza branché sur l'environnement de développement, réservé à l'équipe Monaliza."
+  },
   "plugins": [
     {
-      "name": "monaliza",
+      "name": "monaliza-dev",
       "source": "./plugins/monaliza",
-      "description": "Préparer et reprendre des demandes d'adhésion au PER Monaliza en discutant avec Claude."
+      "description": "DEV : préparer des demandes d'adhésion sur l'environnement de développement Monaliza."
     }
   ]
 }

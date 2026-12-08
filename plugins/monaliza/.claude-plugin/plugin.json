@@ -1,8 +1,8 @@
 {
-  "name": "monaliza",
-  "displayName": "Monaliza",
+  "name": "monaliza-dev",
+  "displayName": "Monaliza (dev)",
   "version": "1.0.0",
-  "description": "Préparer et reprendre des demandes d'adhésion au PER Monaliza en discutant avec Claude.",
+  "description": "DEV : préparer des demandes d'adhésion sur l'environnement de développement Monaliza.",
   "author": {
     "name": "Monaliza",
     "url": "https://www.monaliza.fr"

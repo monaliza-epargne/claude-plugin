@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "monaliza": {
+    "monaliza-dev": {
       "type": "http",
-      "url": "https://api.monaliza.fr/mcp"
+      "url": "https://api.dev.monaliza.fr/mcp"
     }
   }
 }
