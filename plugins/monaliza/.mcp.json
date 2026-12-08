@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "monaliza": {
+    "monaliza-uat": {
       "type": "http",
-      "url": "https://api.monaliza.fr/mcp"
+      "url": "https://api.uat.monaliza.fr/mcp"
     }
   }
 }

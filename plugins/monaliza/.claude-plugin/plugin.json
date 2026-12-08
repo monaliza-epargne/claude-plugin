@@ -1,8 +1,8 @@
 {
-  "name": "monaliza",
-  "displayName": "Monaliza",
+  "name": "monaliza-uat",
+  "displayName": "Monaliza (uat)",
   "version": "1.0.0",
-  "description": "Préparer et reprendre des demandes d'adhésion au PER Monaliza en discutant avec Claude.",
+  "description": "UAT : préparer des demandes d'adhésion sur l'environnement de recette Monaliza.",
   "author": {
     "name": "Monaliza",
     "url": "https://www.monaliza.fr"

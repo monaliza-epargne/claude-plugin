@@ -1,12 +1,17 @@
 {
-  "name": "monaliza",
-  "owner": { "name": "Monaliza", "url": "https://www.monaliza.fr" },
-  "metadata": { "description": "Plugins Monaliza pour Claude." },
+  "name": "monaliza-uat",
+  "owner": {
+    "name": "Monaliza",
+    "url": "https://www.monaliza.fr"
+  },
+  "metadata": {
+    "description": "Plugin Monaliza branché sur l'environnement de recette, réservé à l'équipe Monaliza."
+  },
   "plugins": [
     {
-      "name": "monaliza",
+      "name": "monaliza-uat",
       "source": "./plugins/monaliza",
-      "description": "Préparer et reprendre des demandes d'adhésion au PER Monaliza en discutant avec Claude."
+      "description": "UAT : préparer des demandes d'adhésion sur l'environnement de recette Monaliza."
     }
   ]
 }
