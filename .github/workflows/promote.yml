@@ -1,0 +1,85 @@
+name: Promote
+
+# develop → release → main. Each branch keeps its own marketplace name and MCP address:
+# the merge takes everything from the source except those files, then opens a pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: Branch to promote to
+        type: choice
+        options: [release, main]
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  CLAUDE_CODE_VERSION: 2.1.306
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.to }}
+          fetch-depth: 0
+
+      - name: Merge, keeping the target's configuration
+        id: merge
+        run: |
+          target="${{ inputs.to }}"
+          if [ "${target}" = main ]; then source=release; else source=develop; fi
+          branch="promote/${source}-to-${target}-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "${branch}"
+          if [ -z "$(git log --oneline "HEAD..origin/${source}")" ]; then
+            echo "${source} has nothing that ${target} lacks."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git merge --no-ff --no-commit "origin/${source}" || true
+          mapfile -t env_files < <(python3 .github/scripts/plugin_env.py files)
+          git checkout HEAD -- "${env_files[@]}"
+          git add -- "${env_files[@]}"
+          if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+            echo "Conflicts outside the per-branch files, to solve by hand:"
+            git diff --name-only --diff-filter=U
+            exit 1
+          fi
+          git commit --no-edit -m "Promote ${source} to ${target}"
+          echo "source=${source}" >> "$GITHUB_OUTPUT"
+          echo "branch=${branch}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.merge.outputs.skip != 'true'
+        with:
+          node-version: 22
+
+      # Pull requests opened by this workflow do not trigger CI: run the same checks here.
+      - name: Checks
+        if: steps.merge.outputs.skip != 'true'
+        run: |
+          npm install --global --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          claude plugin validate --strict plugins/monaliza
+          claude plugin validate --strict .
+          python3 .github/scripts/plugin_env.py check-env "${{ inputs.to }}"
+          if [ "${{ inputs.to }}" = main ]; then
+            python3 .github/scripts/plugin_env.py check-version "origin/main"
+          fi
+
+      - name: Open the pull request
+        if: steps.merge.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="${{ steps.merge.outputs.branch }}"
+          source="${{ steps.merge.outputs.source }}"
+          target="${{ inputs.to }}"
+          git push origin "${branch}"
+          body="Promotion of ${source} into ${target}, made by the Promote workflow. The per-branch files (marketplace name, plugin name, MCP address) keep ${target}'s values; the plugin checks passed in the workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          gh pr create --base "${target}" --head "${branch}" --title "Promote ${source} to ${target}" --body "${body}" \
+            || echo "Open the pull request by hand: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${target}...${branch}"
