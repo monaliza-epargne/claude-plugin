@@ -1,7 +1,7 @@
 {
   "name": "monaliza",
   "displayName": "Monaliza",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Préparer et reprendre des demandes d'adhésion au PER Monaliza en discutant avec Claude.",
   "author": {
     "name": "Monaliza",
