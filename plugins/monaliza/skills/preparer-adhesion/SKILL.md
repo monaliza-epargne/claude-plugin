@@ -10,7 +10,7 @@ Le connecteur Monaliza donne ses règles à la connexion : suis-les en priorité
 1. Vérifie qui est connecté avec `whoami` (conseiller, cabinet, droits).
 2. Cherche un brouillon existant pour ce client (`list_subscription_drafts`) avant d'en créer un ; reprends-le s'il existe (`get_subscription_draft`).
 3. Sinon crée le brouillon (`create_subscription_draft`), puis complète-le (`update_subscription_form`, `update_subscription_programming`, `list_funds` pour les fonds).
-4. Pose les questions manquantes une par une ; n'invente rien.
+4. Pose les questions manquantes une par une ; n’invente rien.
 5. Avant `validate_subscription_form`, résume le dossier et attends un « oui » explicite du conseiller.
 6. Termine par le lien du dossier : le conseiller dépose les pièces et signe dans l'app.
 
